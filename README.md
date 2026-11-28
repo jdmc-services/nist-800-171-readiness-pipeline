@@ -1,6 +1,6 @@
 # Siloed Orchestration: Private Compliance Intelligence Pipeline
 
-A reference implementation and architectural blueprint for **fully local, zero-egress AI automation** in regulated environments. This repository demonstrates a NIST SP 800-171 Revision 2 readiness gap-analysis pipeline using the complete 110-requirement corpus currently incorporated into the CMMC Level 2 assessment model.
+A reference implementation and architectural blueprint for **locally hosted AI inference and retrieval** in regulated environments. This repository demonstrates a NIST SP 800-171 Revision 2 readiness gap-analysis pipeline using the complete 110-requirement corpus currently incorporated into the CMMC Level 2 assessment model.
 
 The design combines deterministic sanitization, embedding-based knowledge retrieval, constrained local language-model generation, and auditable file handoffs without requiring an external AI API.
 
@@ -26,8 +26,11 @@ config.json --> sanitize.py --> cleaned_config.json
                             app.py (Streamlit UI)
 ```
 
-Every arrow is a local file handoff or a localhost socket. The trust boundary
-is the machine itself.
+The illustrated processing path uses local file handoffs and localhost services. This is a design intent, not a verified zero-egress guarantee. Package/model downloads and optional tunnel deployment involve network connections. Verify service bindings, telemetry, dependencies, permissions, and network flows for the actual deployment.
+
+## Public demonstration boundary
+
+Use synthetic configurations only in this public walkthrough. Do not upload real employer/client exports, credentials, internal network designs, controlled information, or production data. Regex sanitization is not a guarantee that all sensitive information is removed. Any authorized organizational use requires a separately approved private environment and independent security review.
 
 ## Quick Start
 
@@ -48,7 +51,7 @@ is the machine itself.
    ```
 4. In the sidebar, click **Initialize / Rebuild Control Database** (one-time,
    roughly 2-3 minutes for all 110 controls). Upload
-   `samples/sample_config.json` (or a real export) and run the three pipeline
+   `samples/sample_config.json` or another independently created synthetic configuration and run the three pipeline
    steps.
 
 ## Multi-Agent Design
@@ -59,7 +62,7 @@ is the machine itself.
 | Mapping Specialist | `evaluate_compliance.py` | Cosine similarity vs. control vector space | Embeddings only |
 | Artifact Generator | `generate_report.py` | Constrained 3-sentence generation from structured stats | Llama 3, local |
 
-Only structured, sanitized statistics ever reach the generative model.
+The intended flow supplies structured, sanitized statistics to the generative model. Verify actual inputs and redaction behavior; sanitization does not establish that arbitrary real exports are safe.
 
 Note on interpretation: procedural requirements (visitor escort, media
 marking, personnel screening) will typically report as gaps against a pure
@@ -137,7 +140,7 @@ No employer, client, student, patient, or production-derived information should 
 - Point the same pattern at other frameworks (CIS, HIPAA Security Rule, ISO
   27001) by replacing the control corpus.
 
-  ## Privacy and Independence Statement
+## Independence Statement
 
 This is an independently developed educational and architectural project. It contains synthetic examples and generalized security patterns. It does not contain confidential employer information, proprietary client documentation, controlled unclassified information, or operational data from any organization.
 
